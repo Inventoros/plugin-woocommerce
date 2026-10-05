@@ -15,7 +15,7 @@
 declare(strict_types=1);
 
 // The folder name inside the archive. bin/rename.php rewrites it.
-const SLUG = 'starter';
+const SLUG = 'woocommerce';
 
 const PACKED = ['plugin.json', 'Plugin.php', 'bootstrap.php', 'src', 'database', 'hooks', 'lang', 'dist', 'README.md', 'CHANGELOG.md', 'LICENSE'];
 

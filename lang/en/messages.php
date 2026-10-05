@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'saved' => 'Starter settings saved.',
+    'saved' => 'WooCommerce settings saved.',
 ];

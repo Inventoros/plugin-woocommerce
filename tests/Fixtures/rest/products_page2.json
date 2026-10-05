@@ -1,0 +1,266 @@
+[
+    {
+        "id": 103,
+        "name": "Gift card",
+        "slug": "gift-card",
+        "permalink": "https://acme-outdoor.com/product/103/",
+        "date_created": "2026-09-01T08:00:00",
+        "date_created_gmt": "2026-09-01T12:00:00",
+        "date_modified": "2026-10-03T09:00:00",
+        "date_modified_gmt": "2026-10-03T09:00:00",
+        "type": "simple",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "",
+        "short_description": "",
+        "sku": "",
+        "price": "25.00",
+        "regular_price": "25.00",
+        "sale_price": "",
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 0,
+        "virtual": false,
+        "downloadable": false,
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": false,
+        "stock_quantity": null,
+        "stock_status": "instock",
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "parent_id": 0,
+        "categories": [
+            {
+                "id": 15,
+                "name": "Hardware",
+                "slug": "hardware"
+            }
+        ],
+        "tags": [],
+        "images": [],
+        "attributes": [],
+        "variations": [],
+        "grouped_products": [],
+        "menu_order": 0,
+        "meta_data": [],
+        "_links": {
+            "self": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products/103"
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 104,
+        "name": "Washer",
+        "slug": "washer",
+        "permalink": "https://acme-outdoor.com/product/104/",
+        "date_created": "2026-09-01T08:00:00",
+        "date_created_gmt": "2026-09-01T12:00:00",
+        "date_modified": "2026-10-03T09:00:00",
+        "date_modified_gmt": "2026-10-03T09:00:00",
+        "type": "simple",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "",
+        "short_description": "",
+        "sku": "WASH-1",
+        "price": "0.50",
+        "regular_price": "0.50",
+        "sale_price": "",
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 0,
+        "virtual": false,
+        "downloadable": false,
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 30,
+        "stock_status": "instock",
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "parent_id": 0,
+        "categories": [
+            {
+                "id": 15,
+                "name": "Hardware",
+                "slug": "hardware"
+            }
+        ],
+        "tags": [],
+        "images": [],
+        "attributes": [],
+        "variations": [],
+        "grouped_products": [],
+        "menu_order": 0,
+        "meta_data": [],
+        "_links": {
+            "self": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products/104"
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 105,
+        "name": "Hex bolt (bulk)",
+        "slug": "hex-bolt-(bulk)",
+        "permalink": "https://acme-outdoor.com/product/105/",
+        "date_created": "2026-09-01T08:00:00",
+        "date_created_gmt": "2026-09-01T12:00:00",
+        "date_modified": "2026-10-03T09:00:00",
+        "date_modified_gmt": "2026-10-03T09:00:00",
+        "type": "simple",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "",
+        "short_description": "",
+        "sku": "BOLT-1",
+        "price": "35.00",
+        "regular_price": "35.00",
+        "sale_price": "",
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 0,
+        "virtual": false,
+        "downloadable": false,
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100,
+        "stock_status": "instock",
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "parent_id": 0,
+        "categories": [
+            {
+                "id": 15,
+                "name": "Hardware",
+                "slug": "hardware"
+            }
+        ],
+        "tags": [],
+        "images": [],
+        "attributes": [],
+        "variations": [],
+        "grouped_products": [],
+        "menu_order": 0,
+        "meta_data": [],
+        "_links": {
+            "self": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products/105"
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 106,
+        "name": "Bolt kit",
+        "slug": "bolt-kit",
+        "permalink": "https://acme-outdoor.com/product/106/",
+        "date_created": "2026-09-01T08:00:00",
+        "date_created_gmt": "2026-09-01T12:00:00",
+        "date_modified": "2026-10-03T09:00:00",
+        "date_modified_gmt": "2026-10-03T09:00:00",
+        "type": "grouped",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "",
+        "short_description": "",
+        "sku": "KIT-1",
+        "price": "",
+        "regular_price": "",
+        "sale_price": "",
+        "on_sale": false,
+        "purchasable": false,
+        "total_sales": 0,
+        "virtual": false,
+        "downloadable": false,
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": false,
+        "stock_quantity": null,
+        "stock_status": "instock",
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "parent_id": 0,
+        "categories": [
+            {
+                "id": 15,
+                "name": "Hardware",
+                "slug": "hardware"
+            }
+        ],
+        "tags": [],
+        "images": [],
+        "attributes": [],
+        "variations": [],
+        "grouped_products": [],
+        "menu_order": 0,
+        "meta_data": [],
+        "_links": {
+            "self": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products/106"
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products"
+                }
+            ]
+        }
+    }
+]

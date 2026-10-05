@@ -1,0 +1,44 @@
+{
+    "environment": {
+        "home_url": "https://acme-outdoor.com",
+        "site_url": "https://acme-outdoor.com",
+        "store_id": "f1c4d9a2",
+        "version": "9.3.1",
+        "log_directory": "/var/www/wp-content/uploads/wc-logs/",
+        "wp_version": "6.8.2",
+        "wp_multisite": false,
+        "wp_memory_limit": 268435456,
+        "wp_debug_mode": false,
+        "language": "en_US",
+        "server_info": "nginx",
+        "php_version": "8.3.12"
+    },
+    "database": {
+        "wc_database_version": "9.3.1"
+    },
+    "active_plugins": [
+        {
+            "plugin": "woocommerce/woocommerce.php",
+            "name": "WooCommerce",
+            "version": "9.3.1"
+        }
+    ],
+    "theme": {
+        "name": "Storefront",
+        "version": "4.6.0"
+    },
+    "settings": {
+        "api_enabled": true,
+        "force_ssl": false,
+        "currency": "USD",
+        "currency_symbol": "&#36;",
+        "currency_position": "left",
+        "thousand_separator": ",",
+        "decimal_separator": ".",
+        "number_of_decimals": 2
+    },
+    "security": {
+        "secure_connection": true,
+        "hide_errors": true
+    }
+}

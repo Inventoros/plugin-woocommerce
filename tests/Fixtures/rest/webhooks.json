@@ -1,0 +1,54 @@
+[
+    {
+        "id": 11,
+        "name": "Inventoros: order.created",
+        "status": "active",
+        "topic": "order.created",
+        "resource": "order",
+        "event": "created",
+        "hooks": [
+            "woocommerce_new_order"
+        ],
+        "delivery_url": "https://inventory.example.com/webhooks/plugins/woocommerce/1",
+        "date_created": "2026-10-01T10:00:00",
+        "date_modified": "2026-10-01T10:00:00",
+        "_links": {
+            "self": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/webhooks/11"
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/webhooks"
+                }
+            ]
+        }
+    },
+    {
+        "id": 12,
+        "name": "Slack notifier",
+        "status": "active",
+        "topic": "order.created",
+        "resource": "order",
+        "event": "created",
+        "hooks": [
+            "woocommerce_new_order"
+        ],
+        "delivery_url": "https://hooks.example.com/orders",
+        "date_created": "2026-09-01T10:00:00",
+        "date_modified": "2026-09-01T10:00:00",
+        "_links": {
+            "self": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/webhooks/12"
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/webhooks"
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,149 @@
+[
+    {
+        "id": 101,
+        "name": "Hex bolt",
+        "slug": "hex-bolt",
+        "permalink": "https://acme-outdoor.com/product/101/",
+        "date_created": "2026-09-01T08:00:00",
+        "date_created_gmt": "2026-09-01T12:00:00",
+        "date_modified": "2026-10-03T09:00:00",
+        "date_modified_gmt": "2026-10-03T09:00:00",
+        "type": "simple",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "",
+        "short_description": "",
+        "sku": "BOLT-1",
+        "price": "4.00",
+        "regular_price": "4.00",
+        "sale_price": "",
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 0,
+        "virtual": false,
+        "downloadable": false,
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 10,
+        "stock_status": "instock",
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "parent_id": 0,
+        "categories": [
+            {
+                "id": 15,
+                "name": "Hardware",
+                "slug": "hardware"
+            }
+        ],
+        "tags": [],
+        "images": [],
+        "attributes": [],
+        "variations": [],
+        "grouped_products": [],
+        "menu_order": 0,
+        "meta_data": [],
+        "_links": {
+            "self": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products/101"
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 102,
+        "name": "T-shirt",
+        "slug": "t-shirt",
+        "permalink": "https://acme-outdoor.com/product/102/",
+        "date_created": "2026-09-01T08:00:00",
+        "date_created_gmt": "2026-09-01T12:00:00",
+        "date_modified": "2026-10-03T09:00:00",
+        "date_modified_gmt": "2026-10-03T09:00:00",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "",
+        "short_description": "",
+        "sku": "TEE",
+        "price": "15.00",
+        "regular_price": "",
+        "sale_price": "",
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 0,
+        "virtual": false,
+        "downloadable": false,
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": false,
+        "stock_quantity": null,
+        "stock_status": "instock",
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "parent_id": 0,
+        "categories": [
+            {
+                "id": 15,
+                "name": "Hardware",
+                "slug": "hardware"
+            }
+        ],
+        "tags": [],
+        "images": [],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Size",
+                "position": 0,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "S",
+                    "M"
+                ]
+            }
+        ],
+        "variations": [
+            201,
+            202
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "meta_data": [],
+        "_links": {
+            "self": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products/102"
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://acme-outdoor.com/wp-json/wc/v3/products"
+                }
+            ]
+        }
+    }
+]

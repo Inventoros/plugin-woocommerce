@@ -1,0 +1,26 @@
+{
+    "id": 31,
+    "name": "Inventoros: order.created",
+    "status": "active",
+    "topic": "order.created",
+    "resource": "order",
+    "event": "created",
+    "hooks": [
+        "woocommerce_new_order"
+    ],
+    "delivery_url": "https://inventory.example.com/webhooks/plugins/woocommerce/1",
+    "date_created": "2026-10-04T10:00:00",
+    "date_modified": "2026-10-04T10:00:00",
+    "_links": {
+        "self": [
+            {
+                "href": "https://acme-outdoor.com/wp-json/wc/v3/webhooks/31"
+            }
+        ],
+        "collection": [
+            {
+                "href": "https://acme-outdoor.com/wp-json/wc/v3/webhooks"
+            }
+        ]
+    }
+}

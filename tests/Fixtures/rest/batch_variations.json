@@ -1,0 +1,118 @@
+{
+    "update": [
+        {
+            "id": 201,
+            "date_created": "2026-09-01T08:00:00",
+            "date_created_gmt": "2026-09-01T12:00:00",
+            "date_modified": "2026-10-03T09:00:00",
+            "date_modified_gmt": "2026-10-03T09:00:00",
+            "description": "",
+            "permalink": "https://acme-outdoor.com/product/t-shirt/?attribute_size=S",
+            "sku": "TEE-S",
+            "price": "15.00",
+            "regular_price": "15.00",
+            "sale_price": "",
+            "on_sale": false,
+            "status": "publish",
+            "purchasable": true,
+            "virtual": false,
+            "downloadable": false,
+            "tax_status": "taxable",
+            "tax_class": "",
+            "manage_stock": true,
+            "stock_quantity": 6,
+            "stock_status": "instock",
+            "backorders": "no",
+            "backorders_allowed": false,
+            "backordered": false,
+            "weight": "",
+            "dimensions": {
+                "length": "",
+                "width": "",
+                "height": ""
+            },
+            "image": null,
+            "attributes": [
+                {
+                    "id": 0,
+                    "name": "Size",
+                    "option": "S"
+                }
+            ],
+            "menu_order": 0,
+            "meta_data": [],
+            "parent_id": 102,
+            "type": "variation",
+            "name": "T-shirt - S",
+            "_links": {
+                "self": [
+                    {
+                        "href": "https://acme-outdoor.com/wp-json/wc/v3/products/102/variations/201"
+                    }
+                ],
+                "up": [
+                    {
+                        "href": "https://acme-outdoor.com/wp-json/wc/v3/products/102"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 202,
+            "date_created": "2026-09-01T08:00:00",
+            "date_created_gmt": "2026-09-01T12:00:00",
+            "date_modified": "2026-10-03T09:00:00",
+            "date_modified_gmt": "2026-10-03T09:00:00",
+            "description": "",
+            "permalink": "https://acme-outdoor.com/product/t-shirt/?attribute_size=M",
+            "sku": "TEE-M",
+            "price": "15.00",
+            "regular_price": "15.00",
+            "sale_price": "",
+            "on_sale": false,
+            "status": "publish",
+            "purchasable": true,
+            "virtual": false,
+            "downloadable": false,
+            "tax_status": "taxable",
+            "tax_class": "",
+            "manage_stock": true,
+            "stock_quantity": 4,
+            "stock_status": "instock",
+            "backorders": "no",
+            "backorders_allowed": false,
+            "backordered": false,
+            "weight": "",
+            "dimensions": {
+                "length": "",
+                "width": "",
+                "height": ""
+            },
+            "image": null,
+            "attributes": [
+                {
+                    "id": 0,
+                    "name": "Size",
+                    "option": "M"
+                }
+            ],
+            "menu_order": 0,
+            "meta_data": [],
+            "parent_id": 102,
+            "type": "variation",
+            "name": "T-shirt - M",
+            "_links": {
+                "self": [
+                    {
+                        "href": "https://acme-outdoor.com/wp-json/wc/v3/products/102/variations/202"
+                    }
+                ],
+                "up": [
+                    {
+                        "href": "https://acme-outdoor.com/wp-json/wc/v3/products/102"
+                    }
+                ]
+            }
+        }
+    ]
+}

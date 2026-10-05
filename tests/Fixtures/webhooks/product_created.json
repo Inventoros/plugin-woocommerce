@@ -1,0 +1,66 @@
+{
+    "id": 107,
+    "name": "Lock nut",
+    "slug": "lock-nut",
+    "permalink": "https://acme-outdoor.com/product/107/",
+    "date_created": "2026-09-01T08:00:00",
+    "date_created_gmt": "2026-09-01T12:00:00",
+    "date_modified": "2026-10-04T14:05:00",
+    "date_modified_gmt": "2026-10-04T14:05:00",
+    "type": "simple",
+    "status": "publish",
+    "featured": false,
+    "catalog_visibility": "visible",
+    "description": "",
+    "short_description": "",
+    "sku": "NUT-1",
+    "price": "0.30",
+    "regular_price": "0.30",
+    "sale_price": "",
+    "on_sale": false,
+    "purchasable": true,
+    "total_sales": 0,
+    "virtual": false,
+    "downloadable": false,
+    "tax_status": "taxable",
+    "tax_class": "",
+    "manage_stock": true,
+    "stock_quantity": 50,
+    "stock_status": "instock",
+    "backorders": "no",
+    "backorders_allowed": false,
+    "backordered": false,
+    "weight": "",
+    "dimensions": {
+        "length": "",
+        "width": "",
+        "height": ""
+    },
+    "parent_id": 0,
+    "categories": [
+        {
+            "id": 15,
+            "name": "Hardware",
+            "slug": "hardware"
+        }
+    ],
+    "tags": [],
+    "images": [],
+    "attributes": [],
+    "variations": [],
+    "grouped_products": [],
+    "menu_order": 0,
+    "meta_data": [],
+    "_links": {
+        "self": [
+            {
+                "href": "https://acme-outdoor.com/wp-json/wc/v3/products/107"
+            }
+        ],
+        "collection": [
+            {
+                "href": "https://acme-outdoor.com/wp-json/wc/v3/products"
+            }
+        ]
+    }
+}

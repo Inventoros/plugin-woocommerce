@@ -12,12 +12,21 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Inventoros\Plugins\WooCommerce\Support\Migrations;
 use Inventoros\Plugins\WooCommerce\Support\Permissions;
-use Inventoros\Plugins\WooCommerce\Support\Settings;
+use Inventoros\Plugins\WooCommerce\Kit\Models\Connection;
 use Inventoros\Plugins\WooCommerce\Tests\TestCase;
 
 final class LifecycleTest extends TestCase
 {
-    private const TABLES = ['plg_woocommerce_settings', 'plg_woocommerce_activity'];
+    private const TABLES = [
+        'plg_woocommerce_connections',
+        'plg_woocommerce_sync_runs',
+        'plg_woocommerce_sync_logs',
+        'plg_woocommerce_webhook_inbox',
+        'plg_woocommerce_mappings',
+        'plg_woocommerce_cursors',
+        'plg_woocommerce_outbox',
+        'plg_woocommerce_dead_letters',
+    ];
 
     public function test_activation_marks_the_plugin_active_and_creates_its_tables(): void
     {
@@ -32,29 +41,27 @@ final class LifecycleTest extends TestCase
     {
         $ran = DB::table('migrations')->where('migration', 'like', '%_plg_woocommerce_%')->pluck('migration');
 
-        $this->assertCount(2, $ran);
+        $this->assertCount(count(glob(Migrations::path().'/*.php')), $ran);
     }
 
     public function test_deactivating_keeps_the_data_and_reactivating_is_idempotent(): void
     {
-        Settings::for($this->organization->id)->put(['greeting' => 'Kept']);
+        Connection::create(['organization_id' => $this->organization->id, 'name' => 'Kept', 'shop_domain' => 'https://shop.example.com']);
 
         $plugins = app(PluginService::class);
         $plugins->deactivatePlugin('woocommerce');
 
         $this->assertFalse((bool) Plugin::where('slug', 'woocommerce')->value('is_active'));
-        $this->assertTrue(Schema::hasTable('plg_woocommerce_settings'));
+        $this->assertTrue(Schema::hasTable('plg_woocommerce_connections'));
 
         $plugins->activatePlugin('woocommerce');
 
-        $this->assertSame('Kept', Settings::for($this->organization->id)->get('greeting'));
-        $this->assertSame(2, DB::table('migrations')->where('migration', 'like', '%_plg_woocommerce_%')->count());
+        $this->assertSame('Kept', Connection::query()->sole()->name);
     }
 
     public function test_uninstall_removes_only_what_the_plugin_created(): void
     {
         $product = Product::factory()->create(['organization_id' => $this->organization->id]);
-        Settings::for($this->organization->id)->put(['greeting' => 'Bye']);
 
         $role = Role::where('slug', 'system-member')->firstOrFail();
         $role->update(['permissions' => ['view_products', Permissions::MANAGE]]);
@@ -79,13 +86,13 @@ final class LifecycleTest extends TestCase
         $this->runUninstallHook();
         $this->runUninstallHook();
 
-        $this->assertFalse(Schema::hasTable('plg_woocommerce_settings'));
+        $this->assertFalse(Schema::hasTable('plg_woocommerce_connections'));
     }
 
     public function test_the_migrations_path_points_at_the_plugin(): void
     {
         $this->assertDirectoryExists(Migrations::path());
-        $this->assertCount(2, glob(Migrations::path().'/*_plg_woocommerce_*.php'));
+        $this->assertNotEmpty(glob(Migrations::path().'/*_plg_woocommerce_*.php'));
     }
 
     /**

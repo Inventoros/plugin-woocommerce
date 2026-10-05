@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Shop gespeichert. Die Verbindung wird im Hintergrund getestet.',
+    'connection_updated' => 'Verbindungseinstellungen gespeichert.',
+    'connection_removed' => 'Shop getrennt. Seine Webhooks werden entfernt; Bestellungen und Bestandsänderungen bleiben erhalten.',
+    'test_queued' => 'Verbindungstest eingereiht.',
+    'resumed' => 'Synchronisierung fortgesetzt.',
+    'sync_queued' => 'Synchronisierung eingereiht. Verfolgen Sie sie unter Aktivität.',
+    'cannot_sync' => 'Diese Verbindung kann erst synchronisieren, wenn ihr Test erfolgreich war und sie nicht pausiert ist.',
+    'store_taken' => 'Dieser Shop ist bereits verbunden.',
+    'order_warehouse_outside_scope' => 'Wählen Sie eines der Bestandslager für importierte Bestellungen.',
+    'nothing_to_confirm' => 'Es gibt keinen Vorschlag zu bestätigen.',
+    'mapping_confirmed' => 'Zuordnung bestätigt.',
+    'mappings_confirmed' => ':count Vorschlag/Vorschläge bestätigt.',
+    'mapping_linked' => 'Zuordnung gespeichert.',
+    'cannot_link' => 'Bestellungen werden beim Import verknüpft.',
+    'sku_not_found' => 'Kein Inventoros-Produkt oder -Variante hat diese SKU.',
+    'sku_ambiguous' => 'Mehrere Inventoros-Datensätze haben diese SKU. Machen Sie die SKU zuerst eindeutig.',
+    'mapping_ignored' => 'Dieser Datensatz wird nicht synchronisiert.',
+    'cannot_ignore_imported' => 'Diese Bestellung wurde bereits importiert.',
+    'mapping_reset' => 'Zuordnung gelöscht und erneut abgeglichen.',
+    'cannot_reset_order' => 'Bestellzuordnungen können nicht gelöscht werden.',
+    'resync_queued' => 'Erneute Synchronisierung eingereiht.',
+    'cannot_resync' => 'Nur zugeordnete Produkte und Bestellungen können erneut synchronisiert werden.',
+    'retry_queued' => 'Erneuter Versuch eingereiht.',
+    'dismissed' => 'Verworfen.',
+];

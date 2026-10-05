@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Tienda guardada. Probando la conexión en segundo plano.',
+    'connection_updated' => 'Ajustes de conexión guardados.',
+    'connection_removed' => 'Tienda desconectada. Se están eliminando sus webhooks; los pedidos y cambios de stock se conservan.',
+    'test_queued' => 'Prueba de conexión en cola.',
+    'resumed' => 'Sincronización reanudada.',
+    'sync_queued' => 'Sincronización en cola. Síguela en Actividad.',
+    'cannot_sync' => 'Esta conexión no puede sincronizar hasta que su prueba se supere y no esté en pausa.',
+    'store_taken' => 'Esta tienda ya está conectada.',
+    'order_warehouse_outside_scope' => 'Elige uno de los almacenes de stock para los pedidos importados.',
+    'nothing_to_confirm' => 'No hay ninguna sugerencia que confirmar.',
+    'mapping_confirmed' => 'Asignación confirmada.',
+    'mappings_confirmed' => ':count sugerencia(s) confirmada(s).',
+    'mapping_linked' => 'Asignación guardada.',
+    'cannot_link' => 'Los pedidos se vinculan cuando se importan.',
+    'sku_not_found' => 'Ningún producto ni variante de Inventoros tiene este SKU.',
+    'sku_ambiguous' => 'Varios registros de Inventoros tienen este SKU. Haga que el SKU sea único primero.',
+    'mapping_ignored' => 'Este registro no se sincronizará.',
+    'cannot_ignore_imported' => 'Este pedido ya está importado.',
+    'mapping_reset' => 'Asignación eliminada y vuelta a asignar.',
+    'cannot_reset_order' => 'Las asignaciones de pedidos no se pueden eliminar.',
+    'resync_queued' => 'Resincronización en cola.',
+    'cannot_resync' => 'Solo los productos y pedidos asignados se pueden resincronizar.',
+    'retry_queued' => 'Reintento en cola.',
+    'dismissed' => 'Descartado.',
+];

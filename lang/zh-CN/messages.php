@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => '店铺已保存。正在后台测试连接。',
+    'connection_updated' => '连接设置已保存。',
+    'connection_removed' => '商店已断开。正在移除其 Webhook;订单和库存变动将保留。',
+    'test_queued' => '连接测试已加入队列。',
+    'resumed' => '同步已恢复。',
+    'sync_queued' => '同步已加入队列，请在“活动”中查看进度。',
+    'cannot_sync' => '此连接必须先通过测试且不处于暂停状态，才能进行同步。',
+    'store_taken' => '此商店已连接。',
+    'order_warehouse_outside_scope' => '请为导入的订单选择一个库存仓库。',
+    'nothing_to_confirm' => '没有可确认的建议。',
+    'mapping_confirmed' => '映射已确认。',
+    'mappings_confirmed' => '已确认 :count 条建议。',
+    'mapping_linked' => '映射已保存。',
+    'cannot_link' => '订单会在导入时自动关联。',
+    'sku_not_found' => '没有任何 Inventoros 商品或变体使用此 SKU。',
+    'sku_ambiguous' => '多条 Inventoros 记录使用此 SKU，请先将该 SKU 设为唯一。',
+    'mapping_ignored' => '此记录不会被同步。',
+    'cannot_ignore_imported' => '此订单已经导入。',
+    'mapping_reset' => '映射已清除并重新匹配。',
+    'cannot_reset_order' => '订单映射无法清除。',
+    'resync_queued' => '重新同步已加入队列。',
+    'cannot_resync' => '只有已映射的商品和订单才能重新同步。',
+    'retry_queued' => '重试已加入队列。',
+    'dismissed' => '已忽略。',
+];

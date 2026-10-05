@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Sklep zapisany. Połączenie jest testowane w tle.',
+    'connection_updated' => 'Ustawienia połączenia zapisane.',
+    'connection_removed' => 'Sklep odłączony. Jego webhooki są usuwane; zamówienia i zmiany stanów pozostają.',
+    'test_queued' => 'Test połączenia dodany do kolejki.',
+    'resumed' => 'Synchronizacja wznowiona.',
+    'sync_queued' => 'Synchronizacja dodana do kolejki. Śledź ją w sekcji Aktywność.',
+    'cannot_sync' => 'To połączenie nie może się synchronizować, dopóki jego test się nie powiedzie i nie zostanie zdjęte wstrzymanie.',
+    'store_taken' => 'Ten sklep jest już połączony.',
+    'order_warehouse_outside_scope' => 'Wybierz jeden z magazynów stanów dla importowanych zamówień.',
+    'nothing_to_confirm' => 'Nie ma propozycji do potwierdzenia.',
+    'mapping_confirmed' => 'Mapowanie potwierdzone.',
+    'mappings_confirmed' => 'Potwierdzono :count propozycji.',
+    'mapping_linked' => 'Mapowanie zapisane.',
+    'cannot_link' => 'Zamówienia są łączone w momencie importu.',
+    'sku_not_found' => 'Żaden produkt lub wariant w Inventoros nie ma tego SKU.',
+    'sku_ambiguous' => 'Kilka rekordów w Inventoros ma to SKU. Najpierw uczyń SKU unikalnym.',
+    'mapping_ignored' => 'Ten rekord nie będzie synchronizowany.',
+    'cannot_ignore_imported' => 'To zamówienie jest już zaimportowane.',
+    'mapping_reset' => 'Mapowanie wyczyszczone i dopasowane ponownie.',
+    'cannot_reset_order' => 'Mapowań zamówień nie można wyczyścić.',
+    'resync_queued' => 'Ponowna synchronizacja dodana do kolejki.',
+    'cannot_resync' => 'Tylko zmapowane produkty i zamówienia można zsynchronizować ponownie.',
+    'retry_queued' => 'Ponowna próba dodana do kolejki.',
+    'dismissed' => 'Odrzucone.',
+];

@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Mağaza kaydedildi. Bağlantı arka planda test ediliyor.',
+    'connection_updated' => 'Bağlantı ayarları kaydedildi.',
+    'connection_removed' => 'Mağaza bağlantısı kesildi. Webhook\'ları kaldırılıyor; siparişler ve stok değişiklikleri korunur.',
+    'test_queued' => 'Bağlantı testi kuyruğa alındı.',
+    'resumed' => 'Senkronizasyon sürdürüldü.',
+    'sync_queued' => 'Senkronizasyon kuyruğa alındı. Etkinlik altında takip edin.',
+    'cannot_sync' => 'Bu bağlantı, testi geçip duraklatması kaldırılana kadar senkronize olamaz.',
+    'store_taken' => 'Bu mağaza zaten bağlı.',
+    'order_warehouse_outside_scope' => 'İçe aktarılan siparişler için stok depolarından birini seçin.',
+    'nothing_to_confirm' => 'Onaylanacak bir öneri yok.',
+    'mapping_confirmed' => 'Eşleme onaylandı.',
+    'mappings_confirmed' => ':count öneri onaylandı.',
+    'mapping_linked' => 'Eşleme kaydedildi.',
+    'cannot_link' => 'Siparişler içe aktarıldıklarında bağlanır.',
+    'sku_not_found' => 'Bu SKU\'ya sahip bir Inventoros ürünü veya varyantı yok.',
+    'sku_ambiguous' => 'Bu SKU\'ya sahip birden fazla Inventoros kaydı var. Önce SKU\'yu benzersiz yapın.',
+    'mapping_ignored' => 'Bu kayıt senkronize edilmeyecek.',
+    'cannot_ignore_imported' => 'Bu sipariş zaten içe aktarıldı.',
+    'mapping_reset' => 'Eşleme temizlendi ve yeniden eşleştirildi.',
+    'cannot_reset_order' => 'Sipariş eşlemeleri temizlenemez.',
+    'resync_queued' => 'Yeniden senkronizasyon kuyruğa alındı.',
+    'cannot_resync' => 'Yalnızca eşlenen ürünler ve siparişler yeniden senkronize edilebilir.',
+    'retry_queued' => 'Yeniden deneme kuyruğa alındı.',
+    'dismissed' => 'Kapatıldı.',
+];

@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Loja salva. Testando a conexão em segundo plano.',
+    'connection_updated' => 'Configurações de conexão salvas.',
+    'connection_removed' => 'Loja desconectada. Os webhooks estão sendo removidos; pedidos e alterações de estoque são mantidos.',
+    'test_queued' => 'Teste de conexão colocado na fila.',
+    'resumed' => 'Sincronização retomada.',
+    'sync_queued' => 'Sincronização colocada na fila. Acompanhe em Atividade.',
+    'cannot_sync' => 'Esta conexão não pode sincronizar até que seu teste passe e ela não esteja pausada.',
+    'store_taken' => 'Esta loja já está conectada.',
+    'order_warehouse_outside_scope' => 'Escolha um dos depósitos de estoque para os pedidos importados.',
+    'nothing_to_confirm' => 'Não há sugestão para confirmar.',
+    'mapping_confirmed' => 'Mapeamento confirmado.',
+    'mappings_confirmed' => ':count sugestão(ões) confirmada(s).',
+    'mapping_linked' => 'Mapeamento salvo.',
+    'cannot_link' => 'Os pedidos são vinculados quando são importados.',
+    'sku_not_found' => 'Nenhum produto ou variação do Inventoros tem este SKU.',
+    'sku_ambiguous' => 'Vários registros do Inventoros têm este SKU. Torne o SKU único primeiro.',
+    'mapping_ignored' => 'Este registro não será sincronizado.',
+    'cannot_ignore_imported' => 'Este pedido já está importado.',
+    'mapping_reset' => 'Mapeamento limpo e comparado novamente.',
+    'cannot_reset_order' => 'Os mapeamentos de pedidos não podem ser limpos.',
+    'resync_queued' => 'Ressincronização colocada na fila.',
+    'cannot_resync' => 'Somente produtos e pedidos mapeados podem ser ressincronizados.',
+    'retry_queued' => 'Nova tentativa colocada na fila.',
+    'dismissed' => 'Descartado.',
+];

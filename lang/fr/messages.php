@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Boutique enregistrée. Test de la connexion en arrière-plan.',
+    'connection_updated' => 'Paramètres de connexion enregistrés.',
+    'connection_removed' => 'Boutique déconnectée. Ses webhooks sont en cours de suppression ; les commandes et mouvements de stock sont conservés.',
+    'test_queued' => 'Test de connexion mis en file d\'attente.',
+    'resumed' => 'Synchronisation reprise.',
+    'sync_queued' => 'Synchronisation mise en file d\'attente. Suivez-la dans Activité.',
+    'cannot_sync' => 'Cette connexion ne peut pas se synchroniser avant que son test ne réussisse et qu\'elle ne soit plus en pause.',
+    'store_taken' => 'Cette boutique est déjà connectée.',
+    'order_warehouse_outside_scope' => 'Choisissez l\'un des entrepôts de stock pour les commandes importées.',
+    'nothing_to_confirm' => 'Il n\'y a aucune suggestion à confirmer.',
+    'mapping_confirmed' => 'Correspondance confirmée.',
+    'mappings_confirmed' => ':count suggestion(s) confirmée(s).',
+    'mapping_linked' => 'Correspondance enregistrée.',
+    'cannot_link' => 'Les commandes sont associées au moment de leur import.',
+    'sku_not_found' => 'Aucun produit ni variante Inventoros n\'a ce SKU.',
+    'sku_ambiguous' => 'Plusieurs enregistrements Inventoros ont ce SKU. Rendez d\'abord le SKU unique.',
+    'mapping_ignored' => 'Cet enregistrement ne sera pas synchronisé.',
+    'cannot_ignore_imported' => 'Cette commande est déjà importée.',
+    'mapping_reset' => 'Correspondance effacée et à nouveau associée.',
+    'cannot_reset_order' => 'Les correspondances de commande ne peuvent pas être effacées.',
+    'resync_queued' => 'Resynchronisation mise en file d\'attente.',
+    'cannot_resync' => 'Seuls les produits et commandes associés peuvent être resynchronisés.',
+    'retry_queued' => 'Nouvelle tentative mise en file d\'attente.',
+    'dismissed' => 'Ignoré.',
+];

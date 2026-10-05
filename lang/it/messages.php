@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Negozio salvato. Test della connessione in corso in background.',
+    'connection_updated' => 'Impostazioni di connessione salvate.',
+    'connection_removed' => 'Negozio disconnesso. I suoi webhook vengono rimossi; ordini e variazioni di scorte restano.',
+    'test_queued' => 'Test di connessione in coda.',
+    'resumed' => 'Sincronizzazione ripresa.',
+    'sync_queued' => 'Sincronizzazione in coda. Seguila in Attività.',
+    'cannot_sync' => 'Questa connessione non può sincronizzarsi finché il suo test non viene superato e non è più in pausa.',
+    'store_taken' => 'Questo negozio è già collegato.',
+    'order_warehouse_outside_scope' => 'Scegli uno dei magazzini delle scorte per gli ordini importati.',
+    'nothing_to_confirm' => 'Non c\'è nessun suggerimento da confermare.',
+    'mapping_confirmed' => 'Corrispondenza confermata.',
+    'mappings_confirmed' => ':count suggerimento/i confermato/i.',
+    'mapping_linked' => 'Corrispondenza salvata.',
+    'cannot_link' => 'Gli ordini vengono collegati al momento dell\'importazione.',
+    'sku_not_found' => 'Nessun prodotto o variante di Inventoros ha questo SKU.',
+    'sku_ambiguous' => 'Più record di Inventoros hanno questo SKU. Rendi prima lo SKU univoco.',
+    'mapping_ignored' => 'Questo record non verrà sincronizzato.',
+    'cannot_ignore_imported' => 'Questo ordine è già stato importato.',
+    'mapping_reset' => 'Corrispondenza cancellata e associata di nuovo.',
+    'cannot_reset_order' => 'Le corrispondenze degli ordini non possono essere cancellate.',
+    'resync_queued' => 'Risincronizzazione in coda.',
+    'cannot_resync' => 'Solo i prodotti e gli ordini associati possono essere risincronizzati.',
+    'retry_queued' => 'Nuovo tentativo in coda.',
+    'dismissed' => 'Ignorato.',
+];

@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Winkel opgeslagen. De verbinding wordt op de achtergrond getest.',
+    'connection_updated' => 'Verbindingsinstellingen opgeslagen.',
+    'connection_removed' => 'Winkel losgekoppeld. De webhooks worden verwijderd; bestellingen en voorraadwijzigingen blijven bewaard.',
+    'test_queued' => 'Verbindingstest in wachtrij geplaatst.',
+    'resumed' => 'Synchronisatie hervat.',
+    'sync_queued' => 'Synchronisatie in wachtrij geplaatst. Volg deze onder Activiteit.',
+    'cannot_sync' => 'Deze verbinding kan niet synchroniseren totdat de test is geslaagd en de verbinding niet gepauzeerd is.',
+    'store_taken' => 'Deze winkel is al gekoppeld.',
+    'order_warehouse_outside_scope' => 'Kies een van de voorraadmagazijnen voor geïmporteerde bestellingen.',
+    'nothing_to_confirm' => 'Er is geen suggestie om te bevestigen.',
+    'mapping_confirmed' => 'Koppeling bevestigd.',
+    'mappings_confirmed' => ':count suggestie(s) bevestigd.',
+    'mapping_linked' => 'Koppeling opgeslagen.',
+    'cannot_link' => 'Bestellingen worden gekoppeld zodra ze worden geïmporteerd.',
+    'sku_not_found' => 'Geen Inventoros-product of -variant heeft deze SKU.',
+    'sku_ambiguous' => 'Meerdere Inventoros-records hebben deze SKU. Maak de SKU eerst uniek.',
+    'mapping_ignored' => 'Dit record wordt niet gesynchroniseerd.',
+    'cannot_ignore_imported' => 'Deze bestelling is al geïmporteerd.',
+    'mapping_reset' => 'Koppeling gewist en opnieuw gematcht.',
+    'cannot_reset_order' => 'Bestelkoppelingen kunnen niet worden gewist.',
+    'resync_queued' => 'Opnieuw synchroniseren in wachtrij geplaatst.',
+    'cannot_resync' => 'Alleen gekoppelde producten en bestellingen kunnen opnieuw worden gesynchroniseerd.',
+    'retry_queued' => 'Nieuwe poging in wachtrij geplaatst.',
+    'dismissed' => 'Genegeerd.',
+];

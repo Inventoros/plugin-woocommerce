@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'ストアを保存しました。バックグラウンドで接続をテストしています。',
+    'connection_updated' => '接続設定を保存しました。',
+    'connection_removed' => 'ストアの接続を解除しました。Webhook を削除しています。注文と在庫変更は残ります。',
+    'test_queued' => '接続テストをキューに追加しました。',
+    'resumed' => '同期を再開しました。',
+    'sync_queued' => '同期をキューに追加しました。アクティビティで確認できます。',
+    'cannot_sync' => 'この接続はテストに成功し、一時停止が解除されるまで同期できません。',
+    'store_taken' => 'このストアはすでに接続されています。',
+    'order_warehouse_outside_scope' => '取り込んだ注文には在庫倉庫のいずれかを選択してください。',
+    'nothing_to_confirm' => '確定できる候補がありません。',
+    'mapping_confirmed' => 'マッピングを確定しました。',
+    'mappings_confirmed' => ':count件の候補を確定しました。',
+    'mapping_linked' => 'マッピングを保存しました。',
+    'cannot_link' => '注文は取り込み時にリンクされます。',
+    'sku_not_found' => 'このSKUに該当するInventorosの商品またはバリエーションがありません。',
+    'sku_ambiguous' => 'このSKUに該当するInventorosのレコードが複数あります。まずSKUを一意にしてください。',
+    'mapping_ignored' => 'このレコードは同期されません。',
+    'cannot_ignore_imported' => 'この注文は既に取り込まれています。',
+    'mapping_reset' => 'マッピングを解除し、再度マッチングしました。',
+    'cannot_reset_order' => '注文のマッピングは解除できません。',
+    'resync_queued' => '再同期をキューに追加しました。',
+    'cannot_resync' => 'マッピング済みの商品と注文のみ再同期できます。',
+    'retry_queued' => '再試行をキューに追加しました。',
+    'dismissed' => '閉じました。',
+];

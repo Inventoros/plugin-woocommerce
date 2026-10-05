@@ -4,6 +4,8 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-10-05
+
 ### Added
 
 - Connect WooCommerce stores through the REST API v3 with a consumer key and secret over HTTPS (Basic auth, or query-string auth for servers that drop the Authorization header), stored encrypted; background connection test against the system status; public-address (SSRF) checks before every request.
@@ -17,3 +19,4 @@ All notable changes to this plugin are documented here. The format follows [Keep
 - `woocommerce.view` and `woocommerce.manage` permissions with core fallbacks.
 - Integration kit 1.1.0 in `src/Kit`, copied from the Shopify plugin with provider-neutral credential scrubbing.
 - Tests inside Inventoros on SQLite, PostgreSQL and MySQL against recorded WooCommerce responses; CI, packaging and release workflows.
+- Translations in the 14 languages Inventoros ships.

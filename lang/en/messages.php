@@ -1,3 +1,28 @@
 <?php
 
-return [];
+return [
+    'connection_saved' => 'Store saved. Testing the connection in the background.',
+    'connection_updated' => 'Connection settings saved.',
+    'connection_removed' => 'Store disconnected. Its webhooks are being removed; orders and stock changes it made are kept.',
+    'test_queued' => 'Connection test queued.',
+    'resumed' => 'Syncing resumed.',
+    'sync_queued' => 'Sync queued. Follow it under Activity.',
+    'cannot_sync' => 'This connection cannot sync until its test passes and it is not paused.',
+    'store_taken' => 'This store is already connected.',
+    'order_warehouse_outside_scope' => 'Choose one of the stock warehouses for imported orders.',
+    'nothing_to_confirm' => 'There is no suggestion to confirm.',
+    'mapping_confirmed' => 'Mapping confirmed.',
+    'mappings_confirmed' => ':count suggestion(s) confirmed.',
+    'mapping_linked' => 'Mapping saved.',
+    'cannot_link' => 'Orders are linked when they are imported.',
+    'sku_not_found' => 'No Inventoros product or variant has this SKU.',
+    'sku_ambiguous' => 'Several Inventoros records have this SKU. Make the SKU unique first.',
+    'mapping_ignored' => 'This record will not be synced.',
+    'cannot_ignore_imported' => 'This order is already imported.',
+    'mapping_reset' => 'Mapping cleared and matched again.',
+    'cannot_reset_order' => 'Order mappings cannot be cleared.',
+    'resync_queued' => 'Resync queued.',
+    'cannot_resync' => 'Only mapped products and orders can be resynced.',
+    'retry_queued' => 'Retry queued.',
+    'dismissed' => 'Dismissed.',
+];

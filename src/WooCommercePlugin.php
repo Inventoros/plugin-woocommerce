@@ -4,6 +4,24 @@ declare(strict_types=1);
 
 namespace Inventoros\Plugins\WooCommerce;
 
+use Illuminate\Console\Application as Artisan;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Route;
+use Inventoros\Plugins\WooCommerce\Console\PruneCommand;
+use Inventoros\Plugins\WooCommerce\Console\SyncCommand;
+use Inventoros\Plugins\WooCommerce\Http\Controllers\ActionsController;
+use Inventoros\Plugins\WooCommerce\Http\Controllers\PagesController;
+use Inventoros\Plugins\WooCommerce\Http\Controllers\WebhookController;
+use Inventoros\Plugins\WooCommerce\Jobs\RegisterWebhooks;
+use Inventoros\Plugins\WooCommerce\Jobs\RunSync;
+use Inventoros\Plugins\WooCommerce\Kit\Connections\ConnectionTester;
+use Inventoros\Plugins\WooCommerce\Kit\Kit;
+use Inventoros\Plugins\WooCommerce\Kit\Models\Connection;
+use Inventoros\Plugins\WooCommerce\Kit\Models\DeadLetter;
+use Inventoros\Plugins\WooCommerce\Mcp\SyncStatusTool;
+use Inventoros\Plugins\WooCommerce\WooCommerce\WooCommerceConnectionTester;
+use Inventoros\Plugins\WooCommerce\Support\Events;
+use Inventoros\Plugins\WooCommerce\Support\Listeners;
 use Inventoros\Plugins\WooCommerce\Support\Permissions;
 
 /**
@@ -28,8 +46,22 @@ final class WooCommercePlugin
 
     public function register(): void
     {
+        $this->registerServices();
         $this->registerTranslations();
         $this->registerPermissions();
+        $this->registerRoutes();
+        $this->registerPages();
+        $this->registerNavigation();
+        $this->registerHooks();
+        $this->registerWebhookEvents();
+        $this->registerMcpTools();
+        $this->registerCommands();
+        $this->registerSchedule();
+    }
+
+    private function registerServices(): void
+    {
+        app()->bindIf(ConnectionTester::class, WooCommerceConnectionTester::class);
     }
 
     /**
@@ -52,10 +84,137 @@ final class WooCommercePlugin
     }
 
     /**
+     * Writes under /woocommerce/actions (web group: session, CSRF, sign-in), and
+     * the webhook inbox under /webhooks/plugins/woocommerce/{connection},
+     * outside the web group: WooCommerce signs its requests and has no session.
+     */
+    private function registerRoutes(): void
+    {
+        Route::middleware(['web', 'auth', 'throttle:120,1'])
+            ->prefix(self::SLUG.'/actions')
+            ->name(self::SLUG.'.actions.')
+            ->group(function (): void {
+                Route::post('connections', [ActionsController::class, 'storeConnection'])->name('connections.store');
+                Route::post('connections/{connection}', [ActionsController::class, 'updateConnection'])->whereNumber('connection')->name('connections.update');
+                Route::post('connections/{connection}/test', [ActionsController::class, 'testConnection'])->whereNumber('connection')->name('connections.test');
+                Route::post('connections/{connection}/resume', [ActionsController::class, 'resumeConnection'])->whereNumber('connection')->name('connections.resume');
+                Route::post('connections/{connection}/sync', [ActionsController::class, 'sync'])->whereNumber('connection')->name('connections.sync');
+                Route::post('connections/{connection}/confirm-all', [ActionsController::class, 'confirmAll'])->whereNumber('connection')->name('connections.confirm-all');
+                Route::post('connections/{connection}/delete', [ActionsController::class, 'destroyConnection'])->whereNumber('connection')->name('connections.destroy');
+                Route::post('mappings/{mapping}/confirm', [ActionsController::class, 'confirmMapping'])->whereNumber('mapping')->name('mappings.confirm');
+                Route::post('mappings/{mapping}/link', [ActionsController::class, 'linkMapping'])->whereNumber('mapping')->name('mappings.link');
+                Route::post('mappings/{mapping}/ignore', [ActionsController::class, 'ignoreMapping'])->whereNumber('mapping')->name('mappings.ignore');
+                Route::post('mappings/{mapping}/reset', [ActionsController::class, 'resetMapping'])->whereNumber('mapping')->name('mappings.reset');
+                Route::post('mappings/{mapping}/resync', [ActionsController::class, 'resyncMapping'])->whereNumber('mapping')->name('mappings.resync');
+                Route::post('failed/{deadLetter}/retry', [ActionsController::class, 'retryDeadLetter'])->whereNumber('deadLetter')->name('failed.retry');
+                Route::post('failed/{deadLetter}/dismiss', [ActionsController::class, 'dismissDeadLetter'])->whereNumber('deadLetter')->name('failed.dismiss');
+            });
+
+        Route::middleware(['throttle:600,1'])
+            ->post('webhooks/plugins/'.self::SLUG.'/{connection}', WebhookController::class)
+            ->whereNumber('connection')
+            ->name(self::SLUG.'.webhooks.receive');
+    }
+
+    private function registerPages(): void
+    {
+        register_page(self::SLUG.'.overview', 'Plugin::'.self::SLUG.'/Overview', [
+            'uri' => self::SLUG,
+            'title' => 'WooCommerce',
+            'permission' => Permissions::view(),
+            'props' => fn ($request, $user) => PagesController::overview($request, $user),
+        ]);
+
+        register_page(self::SLUG.'.mappings', 'Plugin::'.self::SLUG.'/Mappings', [
+            'uri' => self::SLUG.'/mappings',
+            'title' => 'WooCommerce mappings',
+            'permission' => Permissions::view(),
+            'props' => fn ($request, $user) => PagesController::mappings($request, $user),
+        ]);
+
+        register_page(self::SLUG.'.activity', 'Plugin::'.self::SLUG.'/Activity', [
+            'uri' => self::SLUG.'/activity',
+            'title' => 'WooCommerce sync activity',
+            'permission' => Permissions::view(),
+            'props' => fn ($request, $user) => PagesController::activity($request, $user),
+        ]);
+    }
+
+    private function registerNavigation(): void
+    {
+        register_menu_item([
+            'label' => 'WooCommerce',
+            'route' => self::SLUG.'.overview',
+            'permission' => Permissions::view(),
+            'position' => 270,
+        ]);
+    }
+
+    /**
+     * Core change hooks only queue work (Listeners); the kit's own hooks
+     * chain follow-up work and outbound events.
+     */
+    private function registerHooks(): void
+    {
+        add_action('stock_changed', [Listeners::class, 'stockChanged']);
+        add_action('product_updated', [Listeners::class, 'catalogChanged']);
+        add_action('variant_updated', [Listeners::class, 'catalogChanged']);
+
+        add_action(Kit::HOOK_PREFIX.'connection_verified', static function (Connection $connection, ?int $userId = null): void {
+            RegisterWebhooks::dispatch($connection->id);
+            // Build the mapping suggestions; orders wait until items are mapped.
+            RunSync::dispatch($connection->id, ['products'], 'initial', 'user', $userId);
+        });
+
+        add_action(Kit::HOOK_PREFIX.'sync_failed', static function (Connection $connection, DeadLetter $letter): void {
+            Events::syncFailed($connection, $letter);
+        });
+    }
+
+    private function registerWebhookEvents(): void
+    {
+        Events::register();
+    }
+
+    private function registerMcpTools(): void
+    {
+        if (function_exists('register_mcp_tool')) {
+            register_mcp_tool(self::SLUG, SyncStatusTool::class, (array) Permissions::view());
+        }
+    }
+
+    private function registerCommands(): void
+    {
+        if (! app()->runningInConsole()) {
+            return;
+        }
+
+        Artisan::starting(static function (Artisan $artisan): void {
+            $artisan->resolveCommands(self::commands());
+        });
+    }
+
+    /**
      * @return array<int, class-string>
      */
     public static function commands(): array
     {
-        return [];
+        return [SyncCommand::class, PruneCommand::class];
+    }
+
+    private function registerSchedule(): void
+    {
+        $define = static function (Schedule $schedule): void {
+            $schedule->command('woocommerce:sync')->everyFifteenMinutes()->withoutOverlapping();
+            $schedule->command('woocommerce:prune')->dailyAt('04:30')->withoutOverlapping();
+        };
+
+        if (app()->resolved(Schedule::class)) {
+            $define(app(Schedule::class));
+
+            return;
+        }
+
+        app()->afterResolving(Schedule::class, $define);
     }
 }

@@ -274,7 +274,7 @@ final class ActionsController extends Controller
         }
 
         app(MappingStore::class)->unlink($row, Mapping::UNMATCHED);
-        app(Catalog::class)->match($row->connection()->firstOrFail(), $row->refresh());
+        app(Catalog::class)->match(Connection::query()->forOrganization((int) $row->organization_id)->findOrFail($row->connection_id), $row->refresh());
 
         return back()->with('success', __('woocommerce::messages.mapping_reset'));
     }

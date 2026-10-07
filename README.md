@@ -92,6 +92,7 @@ Admins hold both. On Inventoros versions without plugin permissions they fall ba
 ## Compatibility
 
 - Inventoros 2.0.0 or newer with the plugin SDK of Inventoros#250 and #251 (plugin permissions, shared UI components and translations, `stock_changed` and the other domain hooks, `register_webhook_event`, `register_mcp_tool`). Plugin permissions, webhook events and the MCP tool are feature-detected and skipped on cores without them; the `stock_changed` hook is required for stock pushes.
+- On cores with organization memberships (Inventoros#257) members from other organizations are included as the user a connection acts as; older cores use the home organization only.
 - `OrderService::cancel()` with an actor parameter is feature-detected: on cores where it takes `?User $actor` the connection's user is passed; on cores where it reads the actor from `auth()`, the plugin signs that user in for the one call (the same workaround as the Shopify plugin).
 - WooCommerce 7.0 or newer (REST API v3 with `modified_after` and the batch endpoints) on WordPress with pretty permalinks; PHP 8.4+ for Inventoros.
 - Tested against Inventoros `main` on SQLite, PostgreSQL and MySQL.

@@ -258,6 +258,78 @@ final class KitAvailabilityTest extends TestCase
         $this->assertSame(0, OutboxEntry::query()->count());
     }
 
+    /**
+     * Run the scheduled sync, then whatever it queued.
+     *
+     * @return array<string, int> external id => quantity pushed
+     */
+    private function scheduledSync(): array
+    {
+        Queue::fake();
+        $this->woocommerce->pushes = [];
+        $this->artisan('woocommerce:sync')->assertSuccessful();
+        (new PushInventory($this->store->id))->handle();
+
+        return $this->woocommerce->pushedQuantities();
+    }
+
+    public function test_a_kit_turned_into_another_type_is_pushed_once_with_its_own_stock(): void
+    {
+        $this->assertSame(['101' => 3], $this->scheduledSync());
+
+        $this->kit->forceFill(['type' => 'standard', 'stock' => 2])->saveQuietly();
+        $this->assertSame(['101' => 2], $this->scheduledSync());
+        $this->assertSame([], $this->scheduledSync());
+
+        $this->kit->forceFill(['type' => 'kit'])->saveQuietly();
+        $this->assertSame(['101' => 3], $this->scheduledSync(), 'a kit again');
+    }
+
+    public function test_the_variants_of_a_product_that_became_a_kit_are_pushed_once_as_zero(): void
+    {
+        $this->scheduledSync();
+
+        $this->tee->forceFill(['type' => 'kit'])->saveQuietly();
+        $this->assertEquals(['201' => 0, '202' => 0], $this->scheduledSync());
+        $this->assertSame([], $this->scheduledSync());
+
+        $this->tee->forceFill(['type' => 'standard'])->saveQuietly();
+        $this->assertEquals(['201' => 5, '202' => 4], $this->scheduledSync());
+        $this->assertSame([], $this->scheduledSync());
+    }
+
+    public function test_the_scheduled_sync_does_not_resend_a_former_kit_woocommerce_refused(): void
+    {
+        $this->scheduledSync();
+        $this->kit->forceFill(['type' => 'standard', 'stock' => 2])->saveQuietly();
+        $this->woocommerce->refuse['101'] = 'Invalid ID.';
+
+        $this->scheduledSync();
+        $this->scheduledSync();
+
+        $this->assertSame(1, DeadLetter::query()->count());
+        $this->assertSame([], $this->scheduledSync());
+    }
+
+    public function test_the_scheduled_sync_leaves_a_former_kit_without_manage_stock_alone(): void
+    {
+        $this->scheduledSync();
+        $this->kit->forceFill(['type' => 'standard', 'stock' => 2])->saveQuietly();
+        $mapping = $this->mapping(Catalog::ENTITY, '101');
+        $mapping->forceFill(['meta' => array_merge($mapping->meta, ['manage_stock' => false])])->save();
+
+        $this->artisan('woocommerce:sync')->assertSuccessful();
+
+        $this->assertSame(0, OutboxEntry::query()->count());
+    }
+
+    public function test_the_scheduled_sync_leaves_products_that_never_were_kits_alone(): void
+    {
+        RunSync::dispatch($this->store->id, ['inventory'], 'manual', 'user', $this->admin->id);
+
+        $this->assertSame([], $this->scheduledSync());
+    }
+
     public function test_an_order_for_the_kit_takes_its_components(): void
     {
         $this->webhook('order.created', $this->payload('order_created'))->assertOk();

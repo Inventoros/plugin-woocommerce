@@ -7,6 +7,7 @@ namespace Inventoros\Plugins\WooCommerce\Sync;
 use App\Models\Inventory\Product;
 use App\Models\Inventory\ProductVariant;
 use App\Services\ProductLocationStockService;
+use App\Services\StockReservationService;
 use App\Services\WarehouseStockLevelService;
 use Illuminate\Support\Facades\DB;
 use Inventoros\Plugins\WooCommerce\Kit\Exceptions\PermanentError;
@@ -24,6 +25,8 @@ use Inventoros\Plugins\WooCommerce\WooCommerce\SyncPolicy;
  *   product, all warehouses       the product's total stock
  *   product, chosen warehouses    the product's bins in those warehouses
  *   product without any bins      its total stock, whatever is chosen
+ *   kit (core 2.7+)               how many its components' free stock in
+ *                                 the chosen warehouses can make (KitStock)
  *
  * Negative stock is reported as 0.
  */
@@ -43,12 +46,22 @@ final class StockScope
         if ($internalType === 'variant') {
             $variant = Core::variants($connection->organization_id)->find($internalId);
 
-            return $variant instanceof ProductVariant ? max(0, (int) $variant->stock) : null;
+            if (! $variant instanceof ProductVariant) {
+                return null;
+            }
+
+            return KitStock::isKit($variant) ? 0 : max(0, (int) $variant->stock);
         }
 
         $product = Core::products($connection->organization_id)->find($internalId);
 
-        return $product instanceof Product ? max(0, $this->productQuantity($connection, $product)) : null;
+        if (! $product instanceof Product) {
+            return null;
+        }
+
+        return KitStock::isKit($product)
+            ? KitStock::available($product, fn (Product $component) => $this->freeQuantity($connection, $component))
+            : max(0, $this->productQuantity($connection, $product));
     }
 
     /**
@@ -69,6 +82,28 @@ final class StockScope
         }
 
         return $total;
+    }
+
+    /**
+     * A kit component's stock in scope, less what is reserved in the chosen
+     * warehouses' bins (KitStock takes off reservations of the total).
+     */
+    private function freeQuantity(Connection $connection, Product $component): int
+    {
+        $free = $this->productQuantity($connection, $component);
+        $held = app(StockReservationService::class)->reservedByLocation((int) $component->id);
+
+        if ($held === []) {
+            return $free;
+        }
+
+        $chosen = Core::locations($connection->organization_id)
+            ->whereIn('warehouse_id', SyncPolicy::for($connection)->stockWarehouses())
+            ->pluck('id')
+            ->flip()
+            ->all();
+
+        return $free - array_sum(array_intersect_key($held, $chosen));
     }
 
     /**

@@ -4,6 +4,10 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+### Fixed
+
+- Kits on Inventoros 2.7 and newer, which sells a kit from its components. A mapped kit was pushed its own stock, which core never moves; it is now pushed how many kits its components' free stock (on hand less reservations) can make in the store's stock warehouses, and 0 when core cannot sell it. It is pushed again when a component's stock or reservations change and when its component list changes, and the 15-minute scheduled sync sends any mapped kit whose count changed for another reason. When WooCommerce owns stock, its quantity for a kit is never written onto the kit. Orders for kits already took the components through core. Older cores push a kit's own stock as before.
+
 ## [1.0.1] - 2026-10-07
 
 ### Fixed

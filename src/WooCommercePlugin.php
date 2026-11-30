@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Inventoros\Plugins\WooCommerce;
 
+use App\Models\Inventory\ProductComponent;
 use Illuminate\Console\Application as Artisan;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Inventoros\Plugins\WooCommerce\Console\PruneCommand;
 use Inventoros\Plugins\WooCommerce\Console\SyncCommand;
@@ -159,6 +161,9 @@ final class WooCommercePlugin
         add_action('stock_changed', [Listeners::class, 'stockChanged']);
         add_action('product_updated', [Listeners::class, 'catalogChanged']);
         add_action('variant_updated', [Listeners::class, 'catalogChanged']);
+
+        // Core fires no hook when a kit's component list changes.
+        Event::listen(['eloquent.saved: '.ProductComponent::class, 'eloquent.deleted: '.ProductComponent::class], [Listeners::class, 'componentChanged']);
 
         add_action(Kit::HOOK_PREFIX.'connection_verified', static function (Connection $connection, ?int $userId = null): void {
             RegisterWebhooks::dispatch($connection->id);

@@ -91,10 +91,25 @@ final class KitStock
     }
 
     /**
-     * Queue a push for every mapped kit whose count differs from the last
-     * one sent. The scheduled sync calls this for changes no hook reports
-     * (a component deleted or no longer sellable, a product turned into a
-     * kit, an upgrade to a core that sells kits from components).
+     * What to remember of a quantity sent for a mapped item: the count sent
+     * for a kit or a variant of one, null for anything else.
+     */
+    public static function remembered(Connection $connection, string $internalType, int $internalId, int $quantity): ?int
+    {
+        $target = $internalType === 'variant'
+            ? Core::variants($connection->organization_id)->find($internalId)
+            : Core::products($connection->organization_id)->find($internalId);
+
+        return $target !== null && self::isKit($target) ? $quantity : null;
+    }
+
+    /**
+     * Queue a push for every mapped kit, or variant of one, whose count
+     * differs from the last one sent, and for everything sent as a kit that
+     * no longer is one. The scheduled sync calls this for changes no hook
+     * reports (a component deleted or no longer sellable, a product turned
+     * into a kit or back, an upgrade to a core that sells kits from
+     * components).
      *
      * Unchanged kits are not sent again: that would undo what WooCommerce has
      * sold but Inventoros has not imported yet.
@@ -105,20 +120,29 @@ final class KitStock
             return;
         }
 
-        $mappings = Mapping::query()
-            ->where('connection_id', $connection->id)
-            ->where('entity', Catalog::ENTITY)
-            ->where('status', Mapping::MAPPED)
-            ->where('internal_type', 'product')
-            ->whereIn('internal_id', Core::products($connection->organization_id)->where('type', 'kit')->select('products.id'))
-            ->orderBy('internal_id')
-            ->get();
+        foreach (['=', '!='] as $operator) {
+            $products = Core::products($connection->organization_id)->where('type', $operator, 'kit')->select('products.id');
+            $variants = Core::variants($connection->organization_id)->whereIn('product_id', clone $products)->select('product_variants.id');
 
-        foreach ($mappings as $mapping) {
-            $id = (int) $mapping->internal_id;
+            $mappings = Mapping::query()
+                ->where('connection_id', $connection->id)
+                ->where('entity', Catalog::ENTITY)
+                ->where('status', Mapping::MAPPED)
+                ->when($operator === '!=', fn ($query) => $query->whereNotNull('meta->sent_quantity'))
+                ->where(fn ($query) => $query
+                    ->where(fn ($query) => $query->where('internal_type', 'product')->whereIn('internal_id', $products))
+                    ->orWhere(fn ($query) => $query->where('internal_type', 'variant')->whereIn('internal_id', $variants)))
+                ->orderBy('id')
+                ->get();
 
-            if ($mapping->meta('manage_stock') === true && app(StockScope::class)->quantity($connection, 'product', $id) !== $mapping->meta('sent_quantity')) {
-                app(Outbox::class)->put($connection, InventoryPush::KIND, InventoryPush::subject('product', $id));
+            foreach ($mappings as $mapping) {
+                $type = (string) $mapping->internal_type;
+                $id = (int) $mapping->internal_id;
+
+                if ($mapping->meta('manage_stock') === true
+                    && ($operator === '!=' || app(StockScope::class)->quantity($connection, $type, $id) !== $mapping->meta('sent_quantity'))) {
+                    app(Outbox::class)->put($connection, InventoryPush::KIND, InventoryPush::subject($type, $id));
+                }
             }
         }
     }

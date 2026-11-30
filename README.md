@@ -99,6 +99,7 @@ Admins hold both. On Inventoros versions without plugin permissions they fall ba
 - Known limitations and SDK gaps:
   - Core has no stock reservations (SDK gap G4): an order placed in WooCommerce takes stock in Inventoros when it is imported (when it reaches an imported status), not when it is placed.
   - WooCommerce has one stock quantity per product or variation, with no locations: one set of Inventoros warehouses maps to it. Core keeps variant stock without a location breakdown, so variants always sync their total.
+  - Kits (Inventoros 2.7+) that share a component each show the full count it allows (see [sync.md](docs/sync.md#kits)). The Mappings page still shows a kit's own stock.
   - Variations whose stock is managed on the parent product ("Manage stock" at product level) are not given a quantity; the history says so.
   - Fulfilment, tracking and partial refunds are not pushed back to WooCommerce; an order edited in WooCommerce after import is not re-imported. A refunded order is cancelled and restocked in Inventoros.
   - Webhooks need Inventoros at a public https address; otherwise the 15-minute poll keeps data flowing.

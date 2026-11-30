@@ -6,6 +6,7 @@ Everything the plugin does with WooCommerce runs in queued jobs. An Inventoros r
 
 - [Orders](#orders)
 - [Stock](#stock)
+- [Kits](#kits)
 - [Products and variations](#products-and-variations)
 - [Webhooks](#webhooks)
 - [Incremental sync and cursors](#incremental-sync-and-cursors)
@@ -41,6 +42,7 @@ WooCommerce keeps **one** stock quantity per simple product or variation. The co
 | Product, chosen warehouses | The product's bins in those warehouses, added together |
 | Product without any bins | Its total stock |
 | Variant | The variant's stock (core keeps variant stock without a location breakdown) |
+| Kit (Inventoros 2.7+) | How many kits its components can make, see [Kits](#kits) |
 
 Negative stock is sent as 0. Items whose **Manage stock** is off in WooCommerce, and variations that leave their stock to the parent product, are never given a quantity.
 
@@ -55,6 +57,18 @@ Negative stock is sent as 0. Items whose **Manage stock** is off in WooCommerce,
 
 - `product.updated` deliveries, **Resync stock**, and a full stock read every hour (WooCommerce lowers stock for its own orders without always changing the product's modified date) compare WooCommerce's quantity with Inventoros' quantity in the stock warehouses, and apply the difference as one audited `correction` adjustment through `StockAdjustment::adjust()` (or `adjustVariant()`), in a bin of the order warehouse, attributed to the user who connected the store. Stock is never written directly.
 - Inventoros never pushes stock to WooCommerce, so the two never echo each other.
+
+## Kits
+
+Inventoros 2.7 and newer sells a kit by taking its components and never moves the kit's own stock. On those cores:
+
+- **Quantity**: how many whole kits the components can make, counting each component's on-hand stock less reservations. With chosen stock warehouses a component counts only what is free there. A kit core cannot sell (no components, a fractional quantity, a component that is tracked, deleted, sold by variant or itself a kit or assembly) and a variant of a kit are sent as 0.
+- **When**: a change of a component's stock or reservations queues every mapped kit that uses it, and so does a change of a kit's component list. `woocommerce:sync` also queues a mapped kit whose count differs from the last one sent, for changes no hook reports (a component was deleted, for example). An unchanged kit is not sent again, so a sale WooCommerce has counted and Inventoros has not imported yet is not undone.
+- **Never pulled**: when WooCommerce owns stock, its quantity for a kit is not written back.
+- **Orders**: an order for a kit takes its components through core's `OrderService`; one that cannot be filled waits under **Failed items** with the short component named.
+- Kits that share a component each show the full count that component allows, so WooCommerce can sell more of them together than it covers until the next push.
+
+Older cores sell a kit from its own stock, and the plugin pushes and pulls it like any other product.
 
 ## Products and variations
 
@@ -80,7 +94,7 @@ The plugin creates its webhooks after a passing connection test and removes them
 
 ## Incremental sync and cursors
 
-`woocommerce:sync` runs every 15 minutes. For each connection that can sync it queues an incremental sync of products and orders modified since the stored cursor (`modified_after`, GMT, minus two minutes for clock skew), re-queues inbox entries left unprocessed, and drains due pushes; when WooCommerce owns stock it also queues a full stock read once an hour. Lists are read with `per_page` and `page`, ordered by id (so a page boundary never moves during a read), using `X-WP-TotalPages`; the cursor advances after each page, and a run reads at most 10 pages before it queues its own continuation from the next page.
+`woocommerce:sync` runs every 15 minutes. For each connection that can sync it queues an incremental sync of products and orders modified since the stored cursor (`modified_after`, GMT, minus two minutes for clock skew), re-queues inbox entries left unprocessed, queues mapped [kits](#kits) whose count changed, and drains due pushes; when WooCommerce owns stock it also queues a full stock read once an hour. Lists are read with `per_page` and `page`, ordered by id (so a page boundary never moves during a read), using `X-WP-TotalPages`; the cursor advances after each page, and a run reads at most 10 pages before it queues its own continuation from the next page.
 
 ## Retries, rate limits and failures
 

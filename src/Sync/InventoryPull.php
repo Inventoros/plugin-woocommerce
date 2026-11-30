@@ -52,7 +52,7 @@ final class InventoryPull
         $outcome = DB::transaction(function () use ($connection, $item, $quantity, $actor, $reason, $notes) {
             if ($item->internal_type === 'variant') {
                 $variant = Core::variants($connection->organization_id)->lockForUpdate()->find($item->internal_id);
-                if (! $variant instanceof ProductVariant) {
+                if (! $variant instanceof ProductVariant || KitStock::isKit($variant)) {
                     return 'skipped';
                 }
 
@@ -67,7 +67,9 @@ final class InventoryPull
             }
 
             $product = Core::products($connection->organization_id)->lockForUpdate()->find($item->internal_id);
-            if (! $product instanceof Product) {
+            // A kit sold from its components keeps no stock of its own, so
+            // WooCommerce's count for it is never written back (KitStock).
+            if (! $product instanceof Product || KitStock::isKit($product)) {
                 return 'skipped';
             }
 

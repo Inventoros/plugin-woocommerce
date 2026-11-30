@@ -154,7 +154,7 @@ final class InventoryPush
                 'context' => ['quantity' => $item['stock_quantity']],
             ]);
 
-            $mapping->meta = array_merge($mapping->meta ?? [], ['stock_quantity' => $item['stock_quantity']]);
+            $mapping->meta = array_merge($mapping->meta ?? [], ['stock_quantity' => $item['stock_quantity'], 'sent_quantity' => $item['stock_quantity']]);
             $mapping->synced_at = now();
             $mapping->save();
         }
@@ -171,6 +171,10 @@ final class InventoryPush
     {
         $mapping = $item['mapping'];
         $message = "WooCommerce refused the stock of {$mapping->external_label}: {$error}";
+
+        // Sent, though refused: the scheduled sync does not send it again (KitStock).
+        $mapping->meta = array_merge($mapping->meta ?? [], ['sent_quantity' => $item['stock_quantity']]);
+        $mapping->save();
 
         $this->recorder->count($run, 'failed');
         $this->recorder->log($connection, $run, SyncLog::ERROR, $message, [

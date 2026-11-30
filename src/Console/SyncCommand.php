@@ -13,6 +13,7 @@ use Inventoros\Plugins\WooCommerce\Kit\Models\Connection;
 use Inventoros\Plugins\WooCommerce\Kit\Models\WebhookInboxEntry;
 use Inventoros\Plugins\WooCommerce\Kit\Outbox\Outbox;
 use Inventoros\Plugins\WooCommerce\Sync\InventoryPush;
+use Inventoros\Plugins\WooCommerce\Sync\KitStock;
 use Inventoros\Plugins\WooCommerce\Sync\ProductPush;
 use Inventoros\Plugins\WooCommerce\WooCommerce\SyncPolicy;
 use Inventoros\Plugins\WooCommerce\Kit\Models\SyncRun;
@@ -21,8 +22,9 @@ use Inventoros\Plugins\WooCommerce\Kit\Models\SyncRun;
  * woocommerce:sync, every 15 minutes: for each connection that can sync,
  * queue an incremental sync (products and orders modified since the
  * cursor: the polling fallback under webhooks), re-queue inbox entries
- * left unprocessed (a worker died, the connection was paused) and drain
- * due outbox rows. Only queues work.
+ * left unprocessed (a worker died, the connection was paused), queue
+ * mapped kits whose count changed without a hook (KitStock, when
+ * Inventoros owns stock) and drain due outbox rows. Only queues work.
  *
  * When WooCommerce owns stock, a full stock read is also queued once an
  * hour: WooCommerce lowers stock for its own orders without always
@@ -65,6 +67,10 @@ final class SyncCommand extends Command
 
             foreach ($waiting as $entryId) {
                 ProcessWebhook::dispatch($connection->id, (int) $entryId);
+            }
+
+            if (SyncPolicy::for($connection)->pushesStock()) {
+                KitStock::queueChanged($connection);
             }
 
             if ($outbox->hasDue($connection, InventoryPush::KIND)) {

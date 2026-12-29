@@ -4,8 +4,6 @@ name: Release
 # release with the installable ZIP and its sha256. The marketplace imports the
 # ZIP and signs it with its own key:
 #   php artisan marketplace:import-release-asset <slug> <zip url> --changelog="..."
-# Paid plugins live in private repositories, whose release assets need a
-# token to download: submit those through inventoros.com/developer instead.
 
 on:
   push:

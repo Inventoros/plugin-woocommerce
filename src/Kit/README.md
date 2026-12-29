@@ -1,6 +1,6 @@
 # Integration kit 1.1.0
 
-The shared sync infrastructure of the Inventoros Official integration plugins (Shopify first, then WooCommerce; ShipStation, Amazon, QuickBooks and Xero next). It is **copied into each plugin under its own namespace and table prefix**, never shared at runtime, so every integration installs, upgrades and uninstalls on its own (see `docs/CONVENTIONS.md`, section 12).
+The shared sync infrastructure of the Inventoros Official integration plugins. It is **copied into each plugin under its own namespace and table prefix**, never shared at runtime, so every integration installs, upgrades and uninstalls on its own (see `docs/CONVENTIONS.md`, section 12).
 
 Nothing in `src/Kit` knows about WooCommerce. The provider-specific code lives next to it (`src/WooCommerce`, `src/Sync`, `src/Jobs`).
 
